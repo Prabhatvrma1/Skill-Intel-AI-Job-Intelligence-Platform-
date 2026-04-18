@@ -1,0 +1,144 @@
+/* ── Forecast Grid ──────────────────────────────────────────────────────────── */
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-5);
+}
+
+.forecast-card {
+  background: var(--color-surface-container);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  border: 1px solid transparent;
+  transition: all var(--transition-normal);
+}
+
+.forecast-card:hover {
+  background: var(--color-surface-container-high);
+  border-color: rgba(79, 70, 229, 0.2);
+  box-shadow: var(--shadow-ambient);
+}
+
+.forecast-card__header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.forecast-card__header .material-symbols-rounded { font-size: 22px; margin-top: 2px; }
+
+.forecast-card__title {
+  font-family: var(--font-headline);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-on-surface);
+  margin-bottom: 4px;
+}
+
+.forecast-card__loading {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-8) 0;
+}
+
+.forecast-card__summary {
+  font-size: 0.75rem;
+  color: var(--color-on-surface-variant);
+  line-height: 1.5;
+  margin-top: var(--space-3);
+}
+
+/* ── Salary Inputs ──────────────────────────────────────────────────────────── */
+.salary-inputs {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-end;
+  flex-wrap: wrap;
+  margin-bottom: var(--space-5);
+}
+
+.salary-inputs__field { flex: 1; min-width: 200px; }
+
+.salary-inputs__label {
+  display: block;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-outline);
+  margin-bottom: var(--space-2);
+}
+
+.salary-inputs__input {
+  width: 100%;
+  background: var(--color-surface-container-low);
+  border: 1px solid rgba(79, 70, 229, 0.2);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-on-surface);
+  font-size: 0.875rem;
+  font-family: var(--font-body);
+  transition: border-color var(--transition-fast);
+  box-sizing: border-box;
+}
+
+.salary-inputs__input:focus {
+  outline: none;
+  border-color: var(--color-primary-container);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* ── Salary Result ──────────────────────────────────────────────────────────── */
+.salary-result {
+  background: var(--color-surface-container-low);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  border: 1px solid rgba(79, 70, 229, 0.15);
+}
+
+.salary-result__range { margin-bottom: var(--space-4); }
+
+.salary-result__number {
+  font-family: var(--font-headline);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--color-on-surface);
+  letter-spacing: -0.02em;
+}
+
+.salary-result__number span { color: var(--color-outline); margin: 0 var(--space-2); }
+
+.salary-result__label {
+  font-size: 0.75rem;
+  color: var(--color-on-surface-variant);
+  margin-top: 4px;
+}
+
+.salary-result__gauge { margin-bottom: var(--space-3); }
+
+.salary-result__gauge-bar {
+  height: 6px;
+  background: var(--color-surface-container-highest);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: var(--space-2);
+}
+
+.salary-result__gauge-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary-container), var(--color-secondary));
+  border-radius: var(--radius-full);
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.salary-result__gauge-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  color: var(--color-outline);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}

@@ -1,0 +1,435 @@
+/* =============================================
+   SkillIntel Design System — Stitch Tokens
+   Matches "Skill Intel Dashboard" Stitch project
+   #0b1326 palette, Plus Jakarta Sans + Inter
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  /* ─── Surface Colors ─── */
+  --color-surface:                  #0b1326;
+  --color-surface-dim:              #0b1326;
+  --color-surface-bright:           #31394d;
+  --color-surface-container-lowest: #060e20;
+  --color-surface-container-low:    #131b2e;
+  --color-surface-container:        #171f33;
+  --color-surface-container-high:   #222a3d;
+  --color-surface-container-highest:#2d3449;
+  --color-surface-variant:          #2d3449;
+
+  /* ─── Primary (Indigo) ─── */
+  --color-primary:                  #c3c0ff;
+  --color-primary-container:        #4f46e5;
+  --color-on-primary:               #1d00a5;
+  --color-on-primary-container:     #dad7ff;
+  --color-primary-fixed:            #e2dfff;
+  --color-primary-fixed-dim:        #c3c0ff;
+
+  /* ─── Secondary (Cyan) ─── */
+  --color-secondary:                #4cd7f6;
+  --color-secondary-container:      #03b5d3;
+  --color-on-secondary:             #003640;
+  --color-on-secondary-container:   #00424e;
+
+  /* ─── Tertiary (Green) ─── */
+  --color-tertiary:                 #4edea3;
+  --color-tertiary-container:       #006e4b;
+  --color-on-tertiary:              #003824;
+  --color-on-tertiary-container:    #67f4b7;
+
+  /* ─── On-Surface (Text) ─── */
+  --color-on-surface:               #dae2fd;
+  --color-on-surface-variant:       #c7c4d8;
+  --color-on-background:            #dae2fd;
+
+  /* ─── Error ─── */
+  --color-error:                    #ffb4ab;
+  --color-error-container:          #93000a;
+
+  /* ─── Outline ─── */
+  --color-outline:                  #918fa1;
+  --color-outline-variant:          #464555;
+
+  /* ─── Typography ─── */
+  --font-headline: 'Plus Jakarta Sans', sans-serif;
+  --font-body:     'Inter', sans-serif;
+
+  /* ─── Radius ─── */
+  --radius-sm:   0.5rem;
+  --radius-md:   1rem;
+  --radius-lg:   1.5rem;
+  --radius-full: 9999px;
+
+  /* ─── Shadows (Ambient Radiance — no harsh shadows) ─── */
+  --shadow-ambient: 0 20px 40px -10px rgba(218, 226, 253, 0.06);
+  --shadow-float:   0 8px 24px rgba(195, 192, 255, 0.08);
+
+  /* ─── Transitions ─── */
+  --transition-fast:   150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow:   400ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ─── Spacing scale ─── */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+
+  /* ─── Sidebar ─── */
+  --sidebar-width: 260px;
+}
+
+/* ─── Reset & Base ─────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-surface);
+  color: var(--color-on-surface);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+img { max-width: 100%; }
+
+/* ─── Typography Scale ─────────────────────────────── */
+.display-lg {
+  font-family: var(--font-headline);
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.headline-md {
+  font-family: var(--font-headline);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.title-md {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+
+.body-md {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.label-sm {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ─── App Layout ────────────────────────────────────── */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  padding: var(--space-8);
+  min-height: 100vh;
+  background: var(--color-surface);
+}
+
+/* ─── Page Header ───────────────────────────────────── */
+.page-header {
+  margin-bottom: var(--space-8);
+}
+
+.page-header h1 {
+  font-family: var(--font-headline);
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--color-on-surface);
+  margin-bottom: var(--space-2);
+}
+
+.page-header p {
+  font-size: 0.9rem;
+  color: var(--color-on-surface-variant);
+}
+
+/* ─── Card ──────────────────────────────────────────── */
+.card {
+  background: var(--color-surface-container);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-ambient);
+  transition: background var(--transition-fast);
+}
+
+.card:hover {
+  background: var(--color-surface-container-high);
+}
+
+.card-title {
+  font-family: var(--font-headline);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-on-surface);
+  margin-bottom: var(--space-4);
+}
+
+/* ─── KPI Card ──────────────────────────────────────── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-8);
+}
+
+.kpi-card {
+  background: var(--color-surface-container);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.kpi-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-primary-container), var(--color-secondary));
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.kpi-card:hover::before { opacity: 1; }
+.kpi-card:hover { background: var(--color-surface-container-high); }
+
+.kpi-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-on-surface-variant);
+  margin-bottom: var(--space-2);
+}
+
+.kpi-value {
+  font-family: var(--font-headline);
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--color-on-surface);
+  line-height: 1;
+}
+
+.kpi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: var(--space-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-full);
+  background: rgba(78, 222, 163, 0.12);
+  color: var(--color-tertiary);
+}
+
+/* ─── Grid layouts ──────────────────────────────────── */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--space-6); }
+.grid-main-aside {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: var(--space-6);
+}
+
+/* ─── Skill Chip ────────────────────────────────────── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 600;
+  gap: var(--space-1);
+  transition: all var(--transition-fast);
+  cursor: default;
+}
+
+.chip-primary {
+  background: rgba(79, 70, 229, 0.2);
+  color: var(--color-primary);
+}
+
+.chip-secondary {
+  background: rgba(76, 215, 246, 0.12);
+  color: var(--color-secondary);
+}
+
+.chip-tertiary {
+  background: rgba(78, 222, 163, 0.12);
+  color: var(--color-tertiary);
+}
+
+.chip-primary:hover { background: rgba(79, 70, 229, 0.35); }
+.chip-secondary:hover { background: rgba(76, 215, 246, 0.25); }
+.chip-tertiary:hover { background: rgba(78, 222, 163, 0.25); }
+
+/* ─── Buttons ───────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-full);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.btn-primary {
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+}
+
+.btn-primary:hover {
+  background: #5d54f7;
+  box-shadow: 0 0 20px rgba(79, 70, 229, 0.4);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-primary);
+  box-shadow: inset 0 0 0 1px rgba(195, 192, 255, 0.2);
+}
+
+.btn-secondary:hover {
+  background: rgba(195, 192, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(195, 192, 255, 0.4);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-on-surface-variant);
+}
+
+.btn-ghost:hover {
+  background: var(--color-surface-container-high);
+  color: var(--color-on-surface);
+}
+
+/* ─── Section Title ─────────────────────────────────── */
+.section-title {
+  font-family: var(--font-headline);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-on-surface);
+  margin-bottom: var(--space-5);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.section-title::before {
+  content: '';
+  width: 3px;
+  height: 1.2em;
+  background: var(--color-primary-container);
+  border-radius: 2px;
+}
+
+/* ─── Table ─────────────────────────────────────────── */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.data-table th {
+  text-align: left;
+  padding: var(--space-3) var(--space-4);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-on-surface-variant);
+  border-bottom: 1px solid rgba(70, 69, 85, 0.4);
+}
+
+.data-table td {
+  padding: var(--space-4);
+  color: var(--color-on-surface);
+  border-bottom: 1px solid rgba(70, 69, 85, 0.15);
+}
+
+.data-table tr:hover td {
+  background: var(--color-surface-container-high);
+}
+
+/* ─── Scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-surface-container-low); }
+::-webkit-scrollbar-thumb { background: var(--color-outline); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-outline-variant); }
+
+/* ─── Loading spinner ───────────────────────────────── */
+.spinner {
+  width: 24px; height: 24px;
+  border: 2px solid var(--color-surface-container-highest);
+  border-top-color: var(--color-primary-container);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─── Animations ────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+  animation: fadeUp var(--transition-slow) ease forwards;
+}
+
+/* ─── Responsive ────────────────────────────────────── */
+@media (max-width: 1200px) {
+  .grid-main-aside { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .main-content { margin-left: 0; padding: var(--space-4); }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+}

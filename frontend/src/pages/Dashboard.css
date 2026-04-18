@@ -1,0 +1,71 @@
+.page-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 50vh;
+  gap: var(--space-4);
+  color: var(--color-on-surface-variant);
+  font-size: 0.875rem;
+}
+
+.dashboard-subtitle {
+  font-size: 0.8rem;
+  color: var(--color-on-surface-variant);
+  margin-bottom: var(--space-4);
+  margin-top: -8px;
+}
+
+/* Chart Tooltip */
+.chart-tooltip {
+  background: var(--color-surface-container-highest);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  box-shadow: var(--shadow-float);
+}
+.chart-tooltip__label { font-size: 0.75rem; color: var(--color-on-surface-variant); margin-bottom: 2px; }
+.chart-tooltip__value { font-size: 0.95rem; font-weight: 600; color: var(--color-on-surface); }
+
+/* Roles List */
+.roles-list { display: flex; flex-direction: column; gap: var(--space-3); }
+
+.roles-list__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-container-low);
+  transition: background var(--transition-fast);
+}
+.roles-list__item:hover { background: var(--color-surface-container-high); }
+
+.roles-list__rank {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--color-outline);
+  font-family: var(--font-headline);
+  min-width: 24px;
+}
+.roles-list__name { flex: 1; font-size: 0.875rem; font-weight: 500; color: var(--color-on-surface); }
+.roles-list__count { font-size: 0.8rem; color: var(--color-on-surface-variant); }
+.roles-list__growth { font-size: 0.8rem; font-weight: 600; color: var(--color-tertiary); }
+
+/* Intel Feed */
+.intel-feed__list { display: flex; flex-direction: column; gap: var(--space-4); }
+
+.intel-feed__item {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-container-low);
+  transition: background var(--transition-fast);
+}
+.intel-feed__item:hover { background: var(--color-surface-container-high); }
+
+.intel-feed__icon { margin-top: 2px; }
+.intel-feed__icon .material-symbols-rounded { font-size: 18px; }
+.intel-feed__title { font-size: 0.875rem; font-weight: 600; color: var(--color-on-surface); margin-bottom: 2px; }
+.intel-feed__body { font-size: 0.775rem; color: var(--color-on-surface-variant); line-height: 1.5; }

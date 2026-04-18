@@ -1,0 +1,36 @@
+.heatmap {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.heatmap__cell {
+  background: rgba(79, 70, 229, calc(var(--intensity, 0.3) * 0.4));
+  border: 1px solid rgba(79, 70, 229, calc(var(--intensity, 0.3) * 0.3));
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.heatmap__cell:hover,
+.heatmap__cell--active {
+  background: rgba(79, 70, 229, 0.3);
+  border-color: var(--color-primary-container);
+  box-shadow: 0 0 12px rgba(79, 70, 229, 0.2);
+}
+
+.heatmap__skill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.heatmap__count {
+  font-size: 0.65rem;
+  color: var(--color-on-surface-variant);
+}

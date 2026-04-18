@@ -1,0 +1,43 @@
+# Dependencies
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Environment
+.env
+*.env.local
+
+# Build
+dist/
+build/
+.next/
+
+# Prisma
+backend/prisma/migrations/
+
+# Logs
+*.log
+logs/
+
+# Data
+backend/uploads/
+*.sqlite
+*.sqlite-journal
+
+# ML Models
+ml-service/app/models/*.pkl
+ml-service/app/models/*.joblib
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Docker
+.dockerignore

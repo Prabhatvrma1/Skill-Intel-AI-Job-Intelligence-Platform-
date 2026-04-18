@@ -1,0 +1,101 @@
+// This is your Prisma schema file
+// Learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id             String   @id @default(uuid())
+  name           String
+  email          String   @unique
+  passwordHash   String
+  currentSkills  String[] @default([])
+  targetRole     String?
+  targetLocation String?
+  resumeUrl      String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  recommendations Recommendation[]
+  savedJobs       SavedJob[]
+
+  @@map("users")
+}
+
+model Job {
+  id          String   @id @default(uuid())
+  title       String
+  company     String
+  location    String
+  salaryMin   Int?
+  salaryMax   Int?
+  skills      String[] @default([])
+  description String?  @db.Text
+  source      String   // naukri | internshala | mock
+  sourceUrl   String?
+  postedAt    DateTime?
+  createdAt   DateTime @default(now())
+
+  savedBy SavedJob[]
+
+  @@index([title])
+  @@index([location])
+  @@map("jobs")
+}
+
+model Skill {
+  id          String   @id @default(uuid())
+  skillName   String   @unique
+  demandCount Int      @default(0)
+  growthRate  Float    @default(0)
+  avgSalary   Float?
+  updatedAt   DateTime @updatedAt
+
+  history SkillHistory[]
+
+  @@map("skills")
+}
+
+model SkillHistory {
+  id          String   @id @default(uuid())
+  skillId     String
+  demandCount Int
+  recordedAt  DateTime @default(now())
+
+  skill Skill @relation(fields: [skillId], references: [id], onDelete: Cascade)
+
+  @@index([skillId, recordedAt])
+  @@map("skill_history")
+}
+
+model Recommendation {
+  id                 String   @id @default(uuid())
+  userId             String
+  recommendedSkills  String[] @default([])
+  matchScore         Float    @default(0)
+  reasoning          String?  @db.Text
+  generatedAt        DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("recommendations")
+}
+
+model SavedJob {
+  id        String   @id @default(uuid())
+  userId    String
+  jobId     String
+  savedAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  job  Job  @relation(fields: [jobId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, jobId])
+  @@map("saved_jobs")
+}
